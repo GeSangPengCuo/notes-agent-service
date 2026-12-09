@@ -140,7 +140,26 @@ src/main/java/com/zhuanli/notesagent
 
 新增一个工具只需要：实现 `AgentTool`（`name/description/parameters/execute`）并加 `@Component`，`ToolRegistry` 会自动收集并下发到模型的 `tools` 数组。
 
-## 九、后续可以做的
+## 九、部署到服务器（可选）
+
+jar 已发布到 [Release v1.0.0](https://github.com/GeSangPengCuo/notes-agent-service/releases/tag/v1.0.0)，服务器上一条命令即可：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/GeSangPengCuo/notes-agent-service/main/deploy/deploy.sh -o deploy.sh && bash deploy.sh
+```
+
+脚本会：检测 Java（低于 21 自动下载 Temurin JRE 21）→ 下载 jar 到 `/opt/notes-agent` → 生成 `/etc/notes-agent.env`（随机 JWT_SECRET）→ 注册 systemd 并启动在 `8090` → 打印 nginx 反代片段。
+
+填模型 key 后重启：
+
+```bash
+sed -i 's|^DEEPSEEK_API_KEY=.*|DEEPSEEK_API_KEY=sk-你的key|' /etc/notes-agent.env
+systemctl restart notes-agent
+```
+
+nginx 侧关键是 `proxy_buffering off;`，否则 SSE 会被攒着一次性吐出。
+
+## 十、后续可以做的
 
 - [ ] 切 MySQL + Flyway 管理表结构
 - [ ] 用 Redis 存会话上下文，支持多轮对话
