@@ -1,0 +1,36 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: notes-agent-service
+  datasource:
+    url: jdbc:h2:file:./data/app;MODE=MySQL;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    # 生产环境务必通过环境变量注入，长度不少于 32 字节
+    secret: ${JWT_SECRET:dev-only-secret-please-change-me-1234567890}
+    ttl-hours: 168
+  deepseek:
+    base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+    api-key: ${DEEPSEEK_API_KEY:}
+    model: ${DEEPSEEK_MODEL:deepseek-chat}
+
+logging:
+  level:
+    com.zhuanli.notesagent: info

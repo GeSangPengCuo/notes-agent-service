@@ -1,0 +1,10 @@
+target/
+data/
+*.log
+.idea/
+*.iml
+.env
+.DS_Store
+req.json
+run*.log
+run*.err
